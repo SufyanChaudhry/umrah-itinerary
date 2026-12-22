@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Umrah itinerary · 21–31 March 2027</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffdf8;
+      --ink: #1c1915;
+      --muted: #5f584e;
+      --line: #ddd4c6;
+      --lahore: #0f5c4c;
+      --lahore-soft: #e5f2ee;
+      --berlin: #8a3b12;
+      --berlin-soft: #f8ebe3;
+      --warn: #7a4b00;
+      --warn-soft: #f8efd8;
+      --medina: #1f4d3a;
+      --makkah: #6b3a1f;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    h1 { font-size: 1.8rem; margin: 0 0 8px; letter-spacing: -0.03em; }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; }
+    h3 { font-size: 1rem; margin: 0 0 8px; }
+    p { margin: 0 0 10px; }
+    .lead { color: var(--muted); margin-bottom: 22px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat b { display: block; font-size: 1.35rem; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: 0.86rem; }
+
+    .banner {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+    }
+
+    section { margin-bottom: 32px; }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card.lahore { border-top: 4px solid var(--lahore); }
+    .card.berlin { border-top: 4px solid var(--berlin); }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .lahore .tag { color: var(--lahore); }
+    .berlin .tag { color: var(--berlin); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { background: #efe8dc; font-size: 0.8rem; }
+    tr:last-child td { border-bottom: 0; }
+
+    .days {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .day {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 10px;
+      min-width: 74px;
+      padding: 8px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+    .day.active { outline: 2px solid var(--ink); }
+    .day small { display: block; color: var(--muted); }
+    .day .city { font-size: 0.78rem; margin-top: 4px; }
+    .day.medina .city { color: var(--medina); }
+    .day.makkah .city { color: var(--makkah); }
+
+    .timeline { display: grid; gap: 10px; }
+    .step {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 10px;
+    }
+    .step time { font-weight: 700; }
+    .note { color: var(--muted); font-size: 0.9rem; }
+
+    .warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 760px) {
+      .stats, .two { grid-template-columns: 1fr; }
+      h1 { font-size: 1.45rem; }
+    }
+
+    @media print {
+      body { background: white; }
+      .day { break-inside: avoid; }
+      .days { display: none; }
+      .panel { display: block !important; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Umrah itinerary · 21–31 March 2027</h1>
+    <p class="lead">You and your wife from Berlin. Mother and sister from Lahore. Times are local to the city named.</p>
+
+    <div class="stats">
+      <div class="stat"><b>14:00</b><span>Lahore party lands Medina · Sun 21 Mar</span></div>
+      <div class="stat"><b>01:35</b><span>Berlin party lands Medina · Mon 22 Mar</span></div>
+      <div class="stat"><b>11h 35m</b><span>Time between the two landings</span></div>
+      <div class="stat"><b>55 min</b><span>Gap between Jeddah departures on 31 Mar</span></div>
+    </div>
+
+    <div class="banner">
+      Mother and sister are in Medina from Sunday afternoon. You and your wife join them around 02:00–03:00 on Monday. On Saturday 27 March at 14:00 the family leaves Medina for Makkah. Both groups then leave Jeddah before dawn on Wednesday 31 March.
+    </div>
+
+    <section>
+      <h2>Who reaches Saudi first</h2>
+      <div class="two">
+        <article class="card lahore">
+          <div class="tag">First · Lahore</div>
+          <h3>Mother and sister</h3>
+          <p><strong>Sun 21 Mar · 14:00 Medina</strong></p>
+          <p class="note">Leave Lahore 10:10. Direct PIA flight, 5h 50m. Luggage: 7 kg cabin + 30 kg checked. Then private car to Al Ansar Golden Tulip.</p>
+          <p class="note">Return: Jeddah 06:00 → Lahore 13:10 on Wed 31 Mar.</p>
+        </article>
+        <article class="card berlin">
+          <div class="tag">Second · Berlin</div>
+          <h3>You and wife</h3>
+          <p><strong>Mon 22 Mar · 01:35 Medina</strong></p>
+          <p class="note">Leave Berlin 15:25 on 21 Mar. Istanbul layover 1h 55m. Luggage: 7 kg cabin + 20 kg checked. Then private car to the same Medina hotel.</p>
+          <p class="note">Return: Jeddah 05:05 → Istanbul → Berlin 12:25 on Wed 31 Mar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Airport → hotel → city</h2>
+      <p class="note">Private car is included. Drive times are typical road times, not times printed by the agent.</p>
+      <table>
+        <thead>
+          <tr><th>Move</th><th>Who</th><th>When</th><th>Typical duration</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MED airport → Al Ansar Golden Tulip</td><td>Lahore party</td><td>Sun 21 Mar after 14:00</td><td>20–35 min</td><td>Pickup time missing</td></tr>
+          <tr><td>MED airport → Al Ansar Golden Tulip</td><td>Berlin party</td><td>Mon 22 Mar after 01:35</td><td>20–35 min</td><td>Pickup time missing</td></tr>
+          <tr><td>Medina hotel → Emaar Andalusia, Makkah</td><td>Family</td><td>Sat 27 Mar · 14:00</td><td>4.5–5 hours</td><td>Confirmed · arrive Makkah about 18:30–19:00</td></tr>
+          <tr><td>Makkah hotel → Jeddah airport</td><td>Berlin party</td><td>Night of 30/31 Mar, before 05:05</td><td>1–1.5 hours</td><td>Pickup time missing</td></tr>
+          <tr><td>Makkah hotel → Jeddah airport</td><td>Lahore party</td><td>Night of 30/31 Mar, before 06:00</td><td>1–1.5 hours</td><td>Pickup time missing</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Day by day</h2>
+      <p class="note">6 nights Medina, then Makkah from Saturday 27 March at 14:00. Click a day.</p>
+      <div class="days" id="days"></div>
+      <div id="panels"></div>
+    </section>
+
+    <section>
+      <h2>Confirmed flights</h2>
+      <h3>Outbound · 21–22 March</h3>
+      <table>
+        <thead>
+          <tr><th>Party</th><th>Flight</th><th>From</th><th>To</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lahore</td><td>PIA direct</td><td>LHE 10:10 · Sun 21 Mar</td><td>MED 14:00 · Sun 21 Mar</td><td>5h 50m</td></tr>
+          <tr><td>Berlin</td><td>Pegasus PC980</td><td>BER 15:25 · Sun 21 Mar</td><td>SAW 20:20 · Sun 21 Mar</td><td>2h 55m</td></tr>
+          <tr><td>Berlin</td><td>Layover</td><td>SAW 20:20</td><td>SAW 22:15</td><td>1h 55m</td></tr>
+          <tr><td>Berlin</td><td>Pegasus PC686</td><td>SAW 22:15 · Sun 21 Mar</td><td>MED 01:35 · Mon 22 Mar</td><td>3h 20m</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:18px">Return · Wednesday 31 March</h3>
+      <table>
+        <thead>
+          <tr><th>Party</th><th>Flight</th><th>From</th><th>To</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Berlin</td><td>Pegasus PC690</td><td>JED 05:05</td><td>SAW 08:50</td><td>3h 45m</td></tr>
+          <tr><td>Berlin</td><td>Layover</td><td>SAW 08:50</td><td>SAW 10:30</td><td>1h 40m</td></tr>
+          <tr><td>Berlin</td><td>Pegasus PC979</td><td>SAW 10:30</td><td>BER 12:25</td><td>3h 55m</td></tr>
+          <tr><td>Lahore</td><td>PIA direct</td><td>JED 06:00</td><td>LHE 13:10</td><td>5h 10m</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Hotels and package</h2>
+      <div class="two">
+        <article class="card">
+          <h3>Medina · 6 nights</h3>
+          <p><strong>Al Ansar Golden Tulip</strong></p>
+          <p class="note">Agent wrote “Ansae Golden Tulip”. Short walk to the Prophet’s Mosque. Published check-in 16:00, checkout 12:00.</p>
+        </article>
+        <article class="card">
+          <h3>Makkah · 4 nights</h3>
+          <p><strong>Emaar Andalusia</strong></p>
+          <p class="note">Agent wrote “Emaar Andulsia”. About 900 m to 1.1 km from Masjid al-Haram. Published check-in 16:00, checkout 12:00.</p>
+        </article>
+      </div>
+      <table style="margin-top:12px">
+        <tbody>
+          <tr><th>Trip length</th><td>11 days · 21 March to 31 March</td></tr>
+          <tr><th>Included</th><td>Visa, return ticket, private car, 24-hour customer care</td></tr>
+          <tr><th>Berlin price</th><td>465,000 per person · currency not stated</td></tr>
+          <tr><th>Lahore price</th><td>350,000 per person · currency not stated</td></tr>
+          <tr><th>Pegasus luggage</th><td>7 kg cabin + 20 kg checked · Berlin party</td></tr>
+          <tr><th>PIA luggage</th><td>7 kg cabin + 30 kg checked · Lahore party</td></tr>
+          <tr><th>Agent</th><td>Talha AL-KARIM A…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <script>
+    const days = [
+      { id: "21", weekday: "Sun", date: "21 Mar", city: "Medina", kind: "medina" },
+      { id: "22", weekday: "Mon", date: "22 Mar", city: "Medina", kind: "medina" },
+      { id: "23", weekday: "Tue", date: "23 Mar", city: "Medina", kind: "medina" },
+      { id: "24", weekday: "Wed", date: "24 Mar", city: "Medina", kind: "medina" },
+      { id: "25", weekday: "Thu", date: "25 Mar", city: "Medina", kind: "medina" },
+      { id: "26", weekday: "Fri", date: "26 Mar", city: "Medina", kind: "medina" },
+      { id: "27", weekday: "Sat", date: "27 Mar", city: "14:00 car", kind: "makkah" },
+      { id: "28", weekday: "Sun", date: "28 Mar", city: "Makkah", kind: "makkah" },
+      { id: "29", weekday: "Mon", date: "29 Mar", city: "Makkah", kind: "makkah" },
+      { id: "30", weekday: "Tue", date: "30 Mar", city: "Makkah", kind: "makkah" },
+      { id: "31", weekday: "Wed", date: "31 Mar", city: "Depart", kind: "depart" }
+    ];
+
+    const panels = {
+      "21": `
+        <div class="card panel" data-day="21">
+          <h3>Sunday 21 March · Arrival day</h3>
+          <p>Mother and sister reach Medina in the afternoon. You and your wife are still travelling and land after midnight.</p>
+          <div class="two">
+            <div>
+              <h3>Lahore party</h3>
+              <div class="timeline">
+                <div class="step"><time>10:10</time><div>Depart Lahore LHE<br><span class="note">PIA direct · 5h 50m · 7 kg cabin + 30 kg checked</span></div></div>
+                <div class="step"><time>14:00</time><div>Land Medina MED<br><span class="note">First of the family on the ground</span></div></div>
+                <div class="step"><time>After</time><div>Private car to hotel<br><span class="note">Typical 20–35 min. Pickup time not on the package.</span></div></div>
+                <div class="step"><time>Hotel</time><div>Medina night 1 of 6<br><span class="note">Published check-in 16:00. They may wait if the room is not ready.</span></div></div>
+              </div>
+            </div>
+            <div>
+              <h3>Berlin party</h3>
+              <div class="timeline">
+                <div class="step"><time>15:25</time><div>Depart Berlin BER<br><span class="note">Pegasus PC980 · 2h 55m · 7 kg cabin + 20 kg checked</span></div></div>
+                <div class="step"><time>20:20</time><div>Land Istanbul SAW<br><span class="note">1h 55m layover</span></div></div>
+                <div class="step"><time>22:15</time><div>Depart Istanbul SAW<br><span class="note">Pegasus PC686 · 3h 20m</span></div></div>
+                <div class="step"><time>01:35+1</time><div>Lands Medina on Monday<br><span class="note">Still flying at midnight</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>`,
+      "22": `
+        <div class="card panel hidden" data-day="22">
+          <h3>Monday 22 March · Berlin party arrives</h3>
+          <p>You and your wife land in Medina just after midnight. After the car to the hotel, all four of you are in the same city.</p>
+          <div class="timeline">
+            <div class="step"><time>01:35</time><div>Berlin party lands Medina<br><span class="note">About 11h 35m after the Lahore party</span></div></div>
+            <div class="step"><time>After</time><div>Private car to Al Ansar Golden Tulip<br><span class="note">Typical 20–35 min. Confirm the driver will wait for the night arrival.</span></div></div>
+            <div class="step"><time>Hotel</time><div>Join mother and sister<br><span class="note">Medina night 2 of 6</span></div></div>
+          </div>
+        </div>`,
+      "23": stayPanel("23", "Tuesday 23 March", "Medina", "3 of 6", true),
+      "24": stayPanel("24", "Wednesday 24 March", "Medina", "4 of 6", true),
+      "25": stayPanel("25", "Thursday 25 March", "Medina", "5 of 6", true),
+      "26": stayPanel("26", "Friday 26 March", "Medina", "6 of 6", true, "Last full Medina day. Tomorrow the car leaves for Makkah at 14:00."),
+      "27": `
+        <div class="card panel hidden" data-day="27">
+          <h3>Saturday 27 March · Medina to Makkah at 14:00</h3>
+          <p>Confirmed transfer. Leave Al Ansar Golden Tulip at 14:00 and drive to Emaar Andalusia.</p>
+          <div class="timeline">
+            <div class="step"><time>12:00</time><div>Published Medina checkout<br><span class="note">The car leaves at 14:00, so keep the rooms or hold luggage for two extra hours.</span></div></div>
+            <div class="step"><time>14:00</time><div>Private car Medina to Makkah<br><span class="note">Confirmed departure. About 450 km.</span></div></div>
+            <div class="step"><time>18:30–19:00</time><div>Arrive Makkah, estimated<br><span class="note">Typical drive 4.5 to 5 hours. Hotel check-in is already open from 16:00.</span></div></div>
+            <div class="step"><time>Hotel</time><div>Emaar Andalusia · Makkah night 1 of 4<br><span class="note">About 900 m to 1.1 km from Masjid al-Haram.</span></div></div>
+          </div>
+        </div>`,
+      "28": stayPanel("28", "Sunday 28 March", "Makkah", "2 of 4", false),
+      "29": stayPanel("29", "Monday 29 March", "Makkah", "3 of 4", false),
+      "30": stayPanel("30", "Tuesday 30 March", "Makkah", "4 of 4", false, "Last night in Makkah. Checkout is overnight into 31 March because both Jeddah flights leave before 06:00."),
+      "31": `
+        <div class="card panel hidden" data-day="31">
+          <h3>Wednesday 31 March · Both parties fly home</h3>
+          <p>Both parties leave from Jeddah before dawn. Berlin flies at 05:05, Lahore at 06:00.</p>
+          <div class="two">
+            <div>
+              <h3>Berlin party</h3>
+              <div class="timeline">
+                <div class="step"><time>Night</time><div>Private car Makkah to Jeddah<br><span class="note">Typical 1–1.5 hours. Leave time not booked on the screenshots.</span></div></div>
+                <div class="step"><time>05:05</time><div>Depart Jeddah JED<br><span class="note">Pegasus PC690 · 3h 45m</span></div></div>
+                <div class="step"><time>08:50</time><div>Land Istanbul SAW<br><span class="note">1h 40m layover</span></div></div>
+                <div class="step"><time>10:30</time><div>Depart Istanbul SAW<br><span class="note">Pegasus PC979 · 3h 55m</span></div></div>
+                <div class="step"><time>12:25</time><div>Land Berlin BER<br><span class="note">Screenshot time. Confirm the e-ticket after summer time starts on 28 March.</span></div></div>
+              </div>
+            </div>
+            <div>
+              <h3>Lahore party</h3>
+              <div class="timeline">
+                <div class="step"><time>Night</time><div>Private car Makkah to Jeddah<br><span class="note">Same airport, 55 minutes after the Berlin flight.</span></div></div>
+                <div class="step"><time>06:00</time><div>Depart Jeddah JED<br><span class="note">PIA direct · 5h 10m</span></div></div>
+                <div class="step"><time>13:10</time><div>Land Lahore LHE<br><span class="note">Pakistan time</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>`
+    };
+
+    function stayPanel(id, title, city, night, medina, extra) {
+      const hotel = medina ? "Al Ansar Golden Tulip" : "Emaar Andalusia";
+      const extraHtml = extra ? `<div class="warn">${extra}</div>` : "";
+      return `
+        <div class="card panel hidden" data-day="${id}">
+          <h3>${title} · ${city}</h3>
+          <p>Full day in ${city}. Both parties stay at ${hotel}. No flights on this day.</p>
+          <div class="timeline">
+            <div class="step"><time>Hotel</time><div>${city} night ${night}<br><span class="note">Medina nights start 21 March. Makkah starts after the 27 March 14:00 transfer.</span></div></div>
+          </div>
+          ${extraHtml}
+        </div>`;
+    }
+
+    const daysEl = document.getElementById("days");
+    const panelsEl = document.getElementById("panels");
+    days.forEach((day, index) => {
+      const button = document.createElement("button");
+      button.className = "day " + day.kind + (index === 0 ? " active" : "");
+      button.type = "button";
+      button.dataset.day = day.id;
+      button.innerHTML = `<small>${day.weekday}</small><strong>${day.date}</strong><div class="city">${day.city}</div>`;
+      button.addEventListener("click", () => showDay(day.id));
+      daysEl.appendChild(button);
+      panelsEl.insertAdjacentHTML("beforeend", panels[day.id]);
+    });
+
+    function showDay(id) {
+      document.querySelectorAll(".day").forEach((el) => el.classList.toggle("active", el.dataset.day === id));
+      document.querySelectorAll(".panel").forEach((el) => el.classList.toggle("hidden", el.dataset.day !== id));
+    }
+  </script>
+</body>
+</html>
